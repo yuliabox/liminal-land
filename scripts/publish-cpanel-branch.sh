@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Commits the built static site (dist/client) to the `cpanel` branch of REMOTE_URL,
-# together with a .cpanel.yml that copies every file into ~/public_html on cPanel.
+# together with the repository's .cpanel.yml, which copies every file into ~/public_html.
 # History is kept (no force push) so cPanel's "Update from Remote" can pull it.
 set -euo pipefail
 
@@ -25,19 +25,8 @@ fi
 find "$OUT_DIR" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
 cp -a "$BUILD_DIR/." "$OUT_DIR/"
 
-# cPanel runs these tasks from the repository folder after each pull.
-{
-  echo "---"
-  echo "deployment:"
-  echo "  tasks:"
-  echo "    - export DEPLOYPATH=\$HOME/public_html/"
-  for entry in "$OUT_DIR"/* "$OUT_DIR"/.[!.]*; do
-    name="$(basename "$entry")"
-    [ -e "$entry" ] || continue
-    case "$name" in .git | .cpanel.yml) continue ;; esac
-    echo "    - /bin/cp -R $name \$DEPLOYPATH"
-  done
-} > "$OUT_DIR/.cpanel.yml"
+# cPanel runs the tasks in this file from the repository folder after each pull.
+cp .cpanel.yml "$OUT_DIR/.cpanel.yml"
 
 cd "$OUT_DIR"
 git add -A
