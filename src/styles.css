@@ -30,6 +30,13 @@
  */
 
 @theme inline {
+  --font-display: "Miriam Libre", "Heebo", serif;
+  --font-sans: "Heebo", system-ui, sans-serif;
+  --font-mono: "VT323", ui-monospace, monospace;
+  --color-void: var(--void);
+  --color-void-foreground: var(--void-foreground);
+  --color-fluorescent: var(--fluorescent);
+  --color-carpet: var(--carpet);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -73,26 +80,34 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --radius: 0.125rem;
+  /* Backrooms palette: stained wallpaper yellow, damp carpet, fluorescent light, dark void */
+  --background: oklch(0.88 0.085 98);
+  --foreground: oklch(0.24 0.035 85);
+  --card: oklch(0.92 0.065 99);
+  --card-foreground: oklch(0.24 0.035 85);
+  --popover: oklch(0.92 0.065 99);
+  --popover-foreground: oklch(0.24 0.035 85);
+  --primary: oklch(0.28 0.045 85);
+  --primary-foreground: oklch(0.95 0.07 102);
+  --secondary: oklch(0.8 0.095 95);
+  --secondary-foreground: oklch(0.24 0.035 85);
+  --muted: oklch(0.83 0.08 96);
+  --muted-foreground: oklch(0.4 0.05 85);
+  --accent: oklch(0.72 0.12 85);
+  --accent-foreground: oklch(0.2 0.035 85);
+  --destructive: oklch(0.5 0.19 27);
+  --destructive-foreground: oklch(0.97 0.02 100);
+  --border: oklch(0.66 0.09 90);
+  --input: oklch(0.66 0.09 90);
+  --ring: oklch(0.45 0.08 85);
+  --void: oklch(0.17 0.025 85);
+  --void-foreground: oklch(0.93 0.075 100);
+  --fluorescent: oklch(0.97 0.06 105);
+  --carpet: oklch(0.58 0.075 80);
+  --wallpaper-line: color-mix(in oklab, var(--carpet) 22%, transparent);
+  --glow-fluorescent: 0 0 40px 6px color-mix(in oklab, var(--fluorescent) 55%, transparent);
+  --shadow-room: 0 18px 40px -18px color-mix(in oklab, var(--void) 70%, transparent);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -152,5 +167,60 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    /* Backrooms wallpaper: faint vertical stripes with a chevron-like weave */
+    background-image:
+      repeating-linear-gradient(90deg, var(--wallpaper-line) 0 2px, transparent 2px 34px),
+      repeating-linear-gradient(0deg, color-mix(in oklab, var(--carpet) 8%, transparent) 0 1px, transparent 1px 17px);
   }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+}
+
+/* VHS scanlines laid over a positioned box */
+@utility scanlines {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      0deg,
+      color-mix(in oklab, var(--void) 22%, transparent) 0 1px,
+      transparent 1px 4px
+    );
+    mix-blend-mode: multiply;
+  }
+}
+
+/* A fluorescent tube that buzzes and drops out now and then */
+@utility tube {
+  background-color: var(--fluorescent);
+  box-shadow: var(--glow-fluorescent);
+  animation: tube-flicker 7s linear infinite;
+}
+
+@utility text-glow {
+  text-shadow:
+    0 0 18px color-mix(in oklab, var(--fluorescent) 60%, transparent),
+    2px 0 0 color-mix(in oklab, var(--destructive) 45%, transparent),
+    -2px 0 0 color-mix(in oklab, var(--carpet) 60%, transparent);
+}
+
+@utility shadow-room {
+  box-shadow: var(--shadow-room);
+}
+
+@keyframes tube-flicker {
+  0%, 41%, 43%, 47%, 49%, 78%, 80%, 100% { opacity: 1; }
+  42%, 48% { opacity: 0.35; }
+  79% { opacity: 0.6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tube { animation: none; }
 }

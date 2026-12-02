@@ -14,5 +14,17 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    // The site is served as static files (cPanel hosting), so every page is prerendered.
+    // Add a line here for each new post slug in src/lib/posts.ts.
+    pages: [
+      { path: "/" },
+      { path: "/blog" },
+      { path: "/about" },
+      { path: "/blog/what-is-liminal" },
+      { path: "/blog/backrooms-origin" },
+      { path: "/blog/poolrooms" },
+      { path: "/blog/dead-malls" },
+    ],
+    prerender: { enabled: true, autoStaticPathsDiscovery: false },
   },
 });

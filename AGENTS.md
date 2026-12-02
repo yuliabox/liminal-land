@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The site is deployed as static files (cPanel): every page is prerendered via `pages` in `vite.config.ts`, so add no server functions, server routes or per-request logic. Why: the host cannot run server code.
+- Blog posts live in `src/lib/posts.ts`; each new slug also needs an entry in `pages` in `vite.config.ts`. Why: unlisted paths are not written as HTML files.
+- Site content is Hebrew, RTL (`<html lang="he" dir="rtl">`); use logical Tailwind classes (ps/pe/start/end) and wrap Latin VHS labels in `dir="ltr"`. Why: physical left/right classes flip incorrectly.
