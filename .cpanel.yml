@@ -1,0 +1,9 @@
+---
+# cPanel deployment (Git Version Control -> Pull or Deploy -> Deploy HEAD Commit).
+# Copies the built site into public_html. It only works on the `cpanel` branch,
+# which holds the built files; on `main` (source code) the first task stops it.
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/public_html/
+    - test -f index.html
+    - test -f index.html && /bin/cp -R * $DEPLOYPATH
