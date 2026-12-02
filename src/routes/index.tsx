@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import heroImage from "@/assets/backrooms-hero.jpg";
+import { IsraelClock } from "@/components/IsraelClock";
 import { PostCard } from "@/components/PostCard";
 import { posts } from "@/lib/posts";
 
@@ -63,6 +64,7 @@ function Index() {
         >
           <span className="text-destructive">●</span> REC 03:17 AM · LEVEL 0
         </p>
+        <IsraelClock className="absolute end-4 top-16 text-end sm:end-8 sm:top-20" />
         <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-16 pt-40 sm:pb-24">
           <p className="font-mono text-2xl tracking-widest text-accent" dir="ltr">
             YOU ARE HERE
