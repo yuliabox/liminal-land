@@ -1,0 +1,36 @@
+# Builds the static site on every push to main and commits the ready-to-serve
+# files to the `cpanel` branch. cPanel's "Git Version Control" clones that
+# branch and its .cpanel.yml copies the files into public_html.
+name: Build site for cPanel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cpanel-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build static site
+        run: bun run build
+
+      - name: Publish built files to the cpanel branch
+        env:
+          REMOTE_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+          SOURCE_COMMIT: ${{ github.sha }}
+        run: bash scripts/publish-cpanel-branch.sh

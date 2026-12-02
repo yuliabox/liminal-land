@@ -27,3 +27,16 @@ npm run dev
 - TypeScript
 - React
 - Tailwind CSS
+
+## Deploying to cPanel
+
+Every push to `main` runs the "Build site for cPanel" GitHub Action, which builds the
+site and commits the ready-to-serve files to the `cpanel` branch.
+
+1. In cPanel open **Git Version Control** and create a repository that clones this
+   GitHub repository (outside `public_html`, e.g. `repositories/liminal-land`).
+2. In its **Manage** screen, check out the `cpanel` branch.
+3. After each change: **Pull or Deploy** tab, **Update from Remote**, then **Deploy HEAD Commit**.
+   The files are copied into `public_html`.
+
+The site must be served from the root of a domain or subdomain.
